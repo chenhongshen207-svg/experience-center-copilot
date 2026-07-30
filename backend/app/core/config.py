@@ -16,6 +16,15 @@ class Settings(BaseSettings):
 
     class Config:
         env_file = ".env"
+        env_prefix = ""
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        # Allow environment variable overrides
+        if os.getenv("DATABASE_URL"):
+            self.database_url = os.getenv("DATABASE_URL")
+        if os.getenv("CORS_ORIGINS"):
+            self.cors_origins = os.getenv("CORS_ORIGINS")
 
 
 @lru_cache()
